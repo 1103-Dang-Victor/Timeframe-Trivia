@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-
+import PlayButton from "../components/playButton.tsx"
 ---
 
 <BaseLayout>
@@ -11,5 +10,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 		different timeframes. 
 		</p>
 		<p class=`my-2 py-2 border-b-black border-2 text-center`><b>Click play</b> when you're ready!</p>
+
+		<PlayButton client:load />
+		
 	</div>
 </BaseLayout>
