@@ -12,9 +12,9 @@ const pageTitle = "Three Timeframes";
         <meta name="generator" content={Astro.generator} />
         <title>{pageTitle}</title>
     </head>
-    <body class="bg-offWhite">
-        <nav>
-            <p class=`font-Noticia font-normal text-3xl`>Three Timeframes</p>
+    <body class="bg-offWhite min-h-screen">
+        <nav class="flex justify-center">
+            <p class=`font-Noticia font-normal text-4xl m-4 mt-6 md:p-4`>Three Timeframes</p>
         </nav>
 
         <slot>
@@ -22,7 +22,8 @@ const pageTitle = "Three Timeframes";
         </slot>
     </body>
     
-    <footer class=`font-FunnelSans text-xl`>
-        <p>Footer Text</p>
+    <footer class=`font-FunnelSans text-xl p-4`>
+        <p>Created by Victor</p>
+        <p></p>
     </footer>
 </html>
