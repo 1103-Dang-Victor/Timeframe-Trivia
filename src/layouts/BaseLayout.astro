@@ -1,0 +1,28 @@
+---
+
+import '../styles/global.css';
+const pageTitle = "Three Timeframes";
+---
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <title>{pageTitle}</title>
+    </head>
+    <body class="bg-offWhite">
+        <nav>
+            <p class=`font-Noticia font-normal text-3xl`>Three Timeframes</p>
+        </nav>
+
+        <slot>
+
+        </slot>
+    </body>
+    
+    <footer class=`font-FunnelSans text-xl`>
+        <p>Footer Text</p>
+    </footer>
+</html>
