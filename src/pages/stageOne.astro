@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import TextInput from "../components/textInput.tsx"
 // Fetching refs
 // https://www.freecodecamp.org/news/how-to-fetch-api-data-in-react
 // https://docs.astro.build/en/guides/data-fetching
@@ -16,5 +17,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <p class="font-FunnelSans text-2xl">You are on the game now on timeframe layout</p>
         <p> Fetch progress and load based on progress</p>
         <p> Update Progress 1 2 3 at the top to show the progress </p>
+        <br>
+        <TextInput client:load />
     </div>
 </BaseLayout>
