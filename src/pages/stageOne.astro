@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import TextInput from "../components/textInput.tsx"
+import BookSection from "../components/bookWrapper.tsx"
 // Fetching refs
 // https://www.freecodecamp.org/news/how-to-fetch-api-data-in-react
 // https://docs.astro.build/en/guides/data-fetching
@@ -18,6 +18,6 @@ import TextInput from "../components/textInput.tsx"
         <p> Fetch progress and load based on progress</p>
         <p> Update Progress 1 2 3 at the top to show the progress </p>
         <br>
-        <TextInput client:load />
+        <BookSection client:load />
     </div>
 </BaseLayout>
