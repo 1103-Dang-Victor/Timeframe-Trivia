@@ -1,10 +1,12 @@
+
+
 export const validateGeneratedDate = (inputDate: string):boolean => {
 
     const date = new Date(inputDate);
-    //check to see if book was actually published on this date
-    //fetch from the api and compare 
+    //check to see if events exist fetching from api
 
-    //parse through the api results and skim for a valid date
+    //parse through the api results and skim for a random valid event 
+
     //if date matches and book author, cover, and title exists
         //return true
     //otherwise return false

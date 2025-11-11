@@ -1,10 +1,12 @@
 import { Description, Field, Input, Label } from '@headlessui/react'
 import { generateDate } from '../utils/generateDate.tsx';
+import { useEffect, useState } from 'react';
 
 
 const bookComponent = () => {
 
     //const temp:string = generateDate();
+    
 
     return (
         <div>
