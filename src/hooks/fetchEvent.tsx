@@ -1,4 +1,10 @@
+import axios from "axios";
 import { useEffect, useState } from "react";
+
+export const fetchWithAxios = async (url:any) => {
+    const response = await axios.get(url);
+    return response.data;
+}
 
 const fetchEvent = () => {
     const [data, setData] = useState(null);
@@ -6,13 +12,10 @@ const fetchEvent = () => {
     const [error, setError] = useState(null);
 
     useEffect(() => {
+
         const fetchAPIForEvents = async () => {
             try {
-                const response = await fetch("https://dummyjson.com/recipes/1");
-                if (!response.ok) {
-                    throw new Error(`HTTP Error: Status ${response.status}`);
-                }
-                let output = await response.json();
+                const output = await fetchWithAxios(`https://jsonplaceholder.typicode.com/posts?_limit=1`);
                 setData(output);
                 setError(null);
             } catch (err:any) {
@@ -20,8 +23,6 @@ const fetchEvent = () => {
                 setData(null);
             } finally {
                 setLoading(false);
-                console.log("success");
-                console.log(data);
             };
         }
 
@@ -29,7 +30,14 @@ const fetchEvent = () => {
 
     }, []);
 
-    return <div></div>;
+    if (loading) return <div>Loading...</div>;
+    if (error) return <div>Error: {error}</div>;
+
+    return (
+        <>
+            <pre>{JSON.stringify(data, null, 2)}</pre>
+        </>
+    );
 }
 
 export default fetchEvent;
