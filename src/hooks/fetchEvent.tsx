@@ -3,19 +3,33 @@ import { useEffect, useState } from "react";
 import { generateDate } from "../utils/generateDate";
 import { validateGeneratedDate } from "../utils/validateGeneration";
 
-export const fetchWithAxios = async (url:any) => {
+// https://api.wikimedia.org/wiki/Feed_API/Reference/On_this_day
+// https://byabbe.se/on-this-day
+// ex https://byabbe.se/on-this-day/4/6/events.json
+
+
+export const fetchEventWithAxios = async (url:any) => {
     const response = await axios.get(url);
     return response.data;
 }
 
-const setupValidDate = () => {
+const setupValidDate = ():string => {
     let date = generateDate();
     while (!validateGeneratedDate(date)) {
         date = generateDate();
     }
 
-    console.log("Generated valid date: ");
-    console.log(date);
+    return new Date(date).toISOString();
+}
+
+const getValidMonthParam = (inputDate: string):number => {
+    let date = new Date(inputDate);
+    return date.getMonth();
+}
+
+const getValidDayParam = (inputDate: string):number => {
+    let date = new Date(inputDate);
+    return date.getDate();
 }
 
 const fetchEvent = () => {
@@ -27,8 +41,18 @@ const fetchEvent = () => {
 
         const fetchAPIForEvents = async () => {
             try {
-                const output = await fetchWithAxios(`https://jsonplaceholder.typicode.com/posts?_limit=1`);
-                setupValidDate();
+                let params = setupValidDate();
+                let month = getValidMonthParam(params);
+                let day = getValidDayParam(params);
+
+                console.log(day);
+                console.log(month);
+
+                
+                const output = await fetchEventWithAxios(`https://byabbe.se/on-this-day/4/6/events.json`);
+                
+                
+
                 setData(output);
                 setError(null);
             } catch (err:any) {
