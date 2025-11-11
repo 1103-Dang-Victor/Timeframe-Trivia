@@ -3,13 +3,13 @@
 export const validateGeneratedDate = (inputDate: string):boolean => {
 
     const date = new Date(inputDate);
-    //check to see if events exist fetching from api
+    const dateDay = date.getDay();
+    const dateMonth = date.getMonth();
+    const dateYear = date.getFullYear();
 
-    //parse through the api results and skim for a random valid event 
-
-    //if date matches and book author, cover, and title exists
-        //return true
-    //otherwise return false
+    if ((dateYear >= -500 && dateYear <= 2022) && (dateMonth >= 1 && dateMonth <= 12) && (dateDay >= 1 && dateDay <= 31)) {
+        return true;
+    }
 
     return false;
 }

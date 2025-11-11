@@ -1,9 +1,21 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
+import { generateDate } from "../utils/generateDate";
+import { validateGeneratedDate } from "../utils/validateGeneration";
 
 export const fetchWithAxios = async (url:any) => {
     const response = await axios.get(url);
     return response.data;
+}
+
+const setupValidDate = () => {
+    let date = generateDate();
+    while (!validateGeneratedDate(date)) {
+        date = generateDate();
+    }
+
+    console.log("Generated valid date: ");
+    console.log(date);
 }
 
 const fetchEvent = () => {
@@ -16,6 +28,7 @@ const fetchEvent = () => {
         const fetchAPIForEvents = async () => {
             try {
                 const output = await fetchWithAxios(`https://jsonplaceholder.typicode.com/posts?_limit=1`);
+                setupValidDate();
                 setData(output);
                 setError(null);
             } catch (err:any) {
