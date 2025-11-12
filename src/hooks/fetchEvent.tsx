@@ -67,8 +67,12 @@ const fetchEvent = () => {
 
     }, []);
 
-    if (loading) return <div>Loading...</div>;
+    if (loading) return <div>Loading the historical event...</div>;
     if (error) return <div>Error: {error}</div>;
+
+    console.log(data);
+    const eventsArray = data?.['events'];
+    console.log(eventsArray);
 
     return (
         <>

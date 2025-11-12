@@ -7,7 +7,8 @@ const bookComponent = () => {
 
     return (
         <div>
-
+            <p className={`font-FunnelSans text-2xl`}><b>Round 1</b> of <b>3</b></p>
+            <p className={`font-FunnelSans text-2xl`}> What year did this event occur? Your response should be between 1925 and 2021</p>
             <Field>
                 <Label className={`font-bold`}>Enter your guess: </Label>
                 <Description className={``}>Description will vary depending on progress</Description>
