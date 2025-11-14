@@ -6,7 +6,22 @@ import { validateGeneratedDate } from "../utils/validateGeneration";
 // https://api.wikimedia.org/wiki/Feed_API/Reference/On_this_day
 // https://byabbe.se/on-this-day
 // ex https://byabbe.se/on-this-day/4/6/events.json
+type WikipediaEntry = {
+  title: string;
+  wikipedia: string;
+}
 
+type EventItem = {
+  year: string;
+  description: string;
+  wikipedia: WikipediaEntry[];
+}
+
+type EventData = {
+  wikipedia: string;
+  date: string;
+  events: EventItem[];
+}
 
 export const fetchEventWithAxios = async (url:any) => {
     const response = await axios.get(url);
@@ -33,7 +48,7 @@ const getValidDayParam = (inputDate: string):number => {
 }
 
 const fetchEvent = () => {
-    const [data, setData] = useState(null);
+    const [data, setData] = useState<EventData | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -70,9 +85,20 @@ const fetchEvent = () => {
     if (loading) return <div>Loading the historical event...</div>;
     if (error) return <div>Error: {error}</div>;
 
-    console.log(data);
-    const eventsArray = data?.['events'];
-    console.log(eventsArray);
+    //console.log(data);
+    //const eventsArray = data?.['events'];
+    //const eventsArray = data?.events;
+    //const thirdEvent = data?.events?.[2];
+    //const thirdWiki = data?.events?.[0]?.wikipedia?.[2];
+
+    let eventsArray = data?.events;
+
+    eventsArray?.forEach(event => {
+        
+        if (!(event.year.includes("BC"))) {
+            console.log(`Year:${event.year} Title:${event.description} Wikipedia Obj:${event.wikipedia}`);
+        }
+    })
 
     return (
         <>
