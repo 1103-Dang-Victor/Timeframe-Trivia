@@ -6,3 +6,12 @@ export const generateDate = ():string => {
     return new Date(randomTime).toISOString();
 }
 
+export const getValidMonthParam = (inputDate: string):number => {
+    let date = new Date(inputDate);
+    return date.getMonth();
+}
+
+export const getValidDayParam = (inputDate: string):number => {
+    let date = new Date(inputDate);
+    return date.getDate();
+}

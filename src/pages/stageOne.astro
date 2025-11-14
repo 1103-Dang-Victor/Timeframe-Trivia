@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import BookSection from "../components/historyEventWrapper.tsx"
+import HistorySection from "../components/historyEventWrapper.tsx"
 // Fetching refs
 // https://www.freecodecamp.org/news/how-to-fetch-api-data-in-react
 // https://docs.astro.build/en/guides/data-fetching
@@ -16,6 +16,6 @@ import BookSection from "../components/historyEventWrapper.tsx"
         <p class="font-FunnelSans text-2xl">You are on the game now on timeframe layout</p>
         <p class="font-FunnelSans text-2xl">This data is pulled from Wikipedia from the On This Day API</p>
         <br>
-        <BookSection client:load />
+        <HistorySection client:load />
     </div>
 </BaseLayout>
