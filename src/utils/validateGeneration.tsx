@@ -1,3 +1,4 @@
+import type { EventItem } from "../hooks/fetchEvent";
 
 
 export const validateGeneratedDate = (inputDate: string):boolean => {
@@ -10,5 +11,16 @@ export const validateGeneratedDate = (inputDate: string):boolean => {
         return true;
     }
 
+    return false;
+}
+
+export const validEvent = (inputEvent: EventItem):boolean => {
+    const event = inputEvent;
+    
+    if (inputEvent.year.length == 4) {
+        if (Number(inputEvent.year) >= 1700 && Number(inputEvent.year) <= 2025) {
+            return true;
+        }
+    }
     return false;
 }

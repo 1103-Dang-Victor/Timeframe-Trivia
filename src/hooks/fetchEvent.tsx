@@ -1,7 +1,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { generateDate, getValidDayParam, getValidMonthParam } from "../utils/generateDate";
-import { validateGeneratedDate } from "../utils/validateGeneration";
+import { validateGeneratedDate, validEvent } from "../utils/validateGeneration";
 
 // https://api.wikimedia.org/wiki/Feed_API/Reference/On_this_day
 // https://byabbe.se/on-this-day
@@ -11,7 +11,7 @@ type WikipediaEntry = {
   wikipedia: string;
 }
 
-type EventItem = {
+export type EventItem = {
   year: string;
   description: string;
   wikipedia: WikipediaEntry[];
@@ -71,15 +71,18 @@ const fetchEvent = () => {
     if (error) return <div>Error: {error}</div>;
 
     let eventsArray = data?.events;
-
-    eventsArray?.forEach(event => {
-        
-        if (!(event.year.includes("BC"))) {
-            console.log(`Year:${event.year} Title:${event.description}`);
-            console.log(typeof event.year);
-            console.log("=======");
+    let generatedIndex;
+    let singleEvent;
+    if (eventsArray) {
+        generatedIndex = Math.floor(Math.random() * eventsArray.length);
+        while (!validEvent(eventsArray[generatedIndex])) {
+            generatedIndex = Math.floor(Math.random() * eventsArray.length);
         }
-    })
+
+        singleEvent = eventsArray[generatedIndex];
+    }
+    
+    console.log(singleEvent);
 
     return (
         <>
