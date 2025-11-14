@@ -81,13 +81,10 @@ const fetchEvent = () => {
 
         singleEvent = eventsArray[generatedIndex];
     }
-    
-    console.log(singleEvent);
 
     return (
         <>
-            <p>output goes here</p>
-            {/*  <pre>{JSON.stringify(data, null, 2)}</pre>  */}
+            <p className={``}>{singleEvent?.description}</p>
         </>
     );
 }
