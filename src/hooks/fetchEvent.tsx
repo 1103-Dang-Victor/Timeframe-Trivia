@@ -84,7 +84,7 @@ const fetchEvent = () => {
 
     return (
         <>
-            <p className={``}>{singleEvent?.description}</p>
+            <p className={`m-4 p-2 text-2xl text-center`}>{singleEvent?.description}</p>
         </>
     );
 }

@@ -1,27 +1,26 @@
-import { Description, Field, Input, Label } from '@headlessui/react'
-import FetchEvent from '../hooks/fetchEvent.tsx';
-import { validateYearInput } from '../utils/validateInputs.tsx';
+import { Field, Input, Label } from '@headlessui/react'
+import { useState } from 'react';
 
 
-const bookComponent = () => {
-    
+const historyInput = () => {
+    const [year, setYear] = useState("");
+
+    const validateYear = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let value = e.target.value;
+
+        if (value.length > 4) value = value.slice(0,4);
+        setYear(value);
+    }
 
     return (
         <div className='font-FunnelSans'>
-            <p className={`text-2xl text-center mb-2`}><b>Round 1</b> of <b>3</b></p>
-            <p className={`text-2xl text-center`}> What year did this event occur?</p>
-
-            <FetchEvent />
-            <br />
             <Field>
                 <Label className={`text-2xl font-bold`}>Enter your guess: </Label>
-                <Input type="text" onChange={validateYearInput} className={`rounded-md 
+                <Input type="number" value={year} onChange={validateYear} className={`rounded-md 
                     border-2 border-black text-black outline-none p-2 text-2xl`}></Input>
             </Field>
-
-            
         </div>
     )
 }
 
-export default bookComponent;
+export default historyInput;
