@@ -20,6 +20,7 @@ const historyInput = () => {
     }
 
     return (
+        <>
         <div className='font-FunnelSans flex flex-row border-t-2 border-black pt-4'>
             <Field>
                 <Label className={`text-2xl font-bold`}>Enter your guess: </Label>
@@ -35,6 +36,13 @@ const historyInput = () => {
             }} className={`rounded border-2 border-black p-3 text-2xl data-hover:bg-black
                 data-hover:text-offWhite mt-4`}>Submit</Button>
         </div>
+
+        <div className={`grid-flow-row`}>
+            <p> Guess A </p>
+            <p> Guess B </p>
+        </div>
+
+        </>
     )
 }
 
