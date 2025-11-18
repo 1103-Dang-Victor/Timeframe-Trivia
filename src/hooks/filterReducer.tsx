@@ -25,7 +25,15 @@ export const filterReducer = (state: FilterState, action: ReducerAction): Filter
     switch (action.type) {
         case ReducerActionType.guessYearEvent: {
             const { inputGuess } = action.payload;
-            return {...state, guessYear: inputGuess, guessYearHistory: [...state.guessYearHistory, inputGuess]};
+            const newHistory = [...state.guessYearHistory, inputGuess];
+            let updatedBool = false;
+
+            console.log("guessYearHistory (new):", newHistory);
+            if (inputGuess === state.correctYear) {
+                updatedBool = true;
+            }
+            console.log(updatedBool);
+            return { ...state, guessYear: inputGuess, guessYearHistory: newHistory, guessedCorrectly: updatedBool };
         }
 
         case ReducerActionType.setupYearEvent: {

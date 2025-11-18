@@ -1,6 +1,6 @@
 import FetchEvent from "../hooks/fetchEvent";
 import { FilterProvider } from "../hooks/filterContext";
-import HistoryInput from "./historyEventWrapper";
+import HistoryInput from "./historyInputs";
 
 const RoundOneWrapper = () => {
     return (

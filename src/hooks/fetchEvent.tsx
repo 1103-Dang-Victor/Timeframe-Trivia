@@ -1,5 +1,5 @@
 import axios from "axios";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { generateDate, getValidDayParam, getValidMonthParam } from "../utils/generateDate";
 import { validateGeneratedDate, validEvent } from "../utils/validateGeneration";
 import { useFilterContext } from "./filterContext";
@@ -70,21 +70,30 @@ const fetchEvent = () => {
 
     }, []);
 
-    if (loading) return <div>Loading the historical event...</div>;
-    if (error) return <div>Error: {error}</div>;
+    const singleEvent: EventItem | null = useMemo(() => {
+        if (!data?.events) return null;
 
-    let eventsArray = data?.events;
-    let generatedIndex;
-    let singleEvent;
-    if (eventsArray) {
-        generatedIndex = Math.floor(Math.random() * eventsArray.length);
+        const eventsArray = data.events;
+        let generatedIndex  = Math.floor(Math.random() * eventsArray.length);
+
         while (!validEvent(eventsArray[generatedIndex])) {
             generatedIndex = Math.floor(Math.random() * eventsArray.length);
         }
+        return eventsArray[generatedIndex];
+    }, [data]);
 
-        singleEvent = eventsArray[generatedIndex];
+    useEffect(() => {
+        if (!singleEvent) return;
 
-    }
+        filterContextDispatch({
+            type: ReducerActionType.setupYearEvent,
+            payload: { inputYear: singleEvent.year }
+        });
+
+    }, [singleEvent, filterContextDispatch]);
+
+    if (loading) return <div>Loading the historical event...</div>;
+    if (error) return <div>Error: {error}</div>;
 
     return (
         <>
