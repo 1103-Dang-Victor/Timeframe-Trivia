@@ -14,12 +14,12 @@ export const initialFilters: FilterState = {
 
 export const enum ReducerActionType {
     guessYearEvent,
-    setupYear
+    setupYearEvent
 }
 
 export type ReducerAction = 
     | {type:ReducerActionType.guessYearEvent; payload: {inputGuess: string}}
-    | {type:ReducerActionType.setupYear; payload: {inputYear: string}};
+    | {type:ReducerActionType.setupYearEvent; payload: {inputYear: string}};
 
 export const filterReducer = (state: FilterState, action: ReducerAction): FilterState => {
     switch (action.type) {
@@ -28,8 +28,9 @@ export const filterReducer = (state: FilterState, action: ReducerAction): Filter
             return {...state, guessYear: inputGuess, guessYearHistory: [...state.guessYearHistory, inputGuess]};
         }
 
-        case ReducerActionType.setupYear: {
+        case ReducerActionType.setupYearEvent: {
             const { inputYear } = action.payload;
+            console.log("Reducer received correctYear:", inputYear);
             return { ...state, correctYear: inputYear };
         }
 

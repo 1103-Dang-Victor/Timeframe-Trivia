@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FetchEvent from '../hooks/fetchEvent.tsx';
 import HistoryInput from "../components/historyEventWrapper"
+import StageOneWrapper from "../components/testWrapper";
 // Fetching refs
 // https://www.freecodecamp.org/news/how-to-fetch-api-data-in-react
 // https://docs.astro.build/en/guides/data-fetching
@@ -16,8 +17,6 @@ import HistoryInput from "../components/historyEventWrapper"
     <div class={`p-4 font-FunnelSans`}>
         <p class={`text-2xl text-center mb-2`}><b>Round 1</b> of <b>3</b></p>
         <p class={`text-2xl text-center`}> What year did this event occur?</p>
-        <FetchEvent client:load/>
-        <HistoryInput client:load/>
-                      
+        <StageOneWrapper client:load></StageOneWrapper>
     </div>
 </BaseLayout>

@@ -2,6 +2,8 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { generateDate, getValidDayParam, getValidMonthParam } from "../utils/generateDate";
 import { validateGeneratedDate, validEvent } from "../utils/validateGeneration";
+import { useFilterContext } from "./filterContext";
+import { ReducerActionType } from "./filterReducer";
 
 // https://api.wikimedia.org/wiki/Feed_API/Reference/On_this_day
 // https://byabbe.se/on-this-day
@@ -38,6 +40,7 @@ const setupValidDate = ():string => {
 }
 
 const fetchEvent = () => {
+    const {filterContextDispatch} = useFilterContext();
     const [data, setData] = useState<EventData | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -80,6 +83,7 @@ const fetchEvent = () => {
         }
 
         singleEvent = eventsArray[generatedIndex];
+
     }
 
     return (
