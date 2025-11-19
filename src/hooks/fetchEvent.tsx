@@ -92,7 +92,7 @@ const fetchEvent = () => {
 
     }, [singleEvent, filterContextDispatch]);
 
-    if (loading) return <div>Loading the historical event...</div>;
+    if (loading) return <div className="text-center text-2xl p-2 m-2"> Loading the historical event...</div>;
     if (error) return <div>Error: {error}</div>;
 
     return (
