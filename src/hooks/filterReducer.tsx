@@ -2,14 +2,14 @@ export type FilterState = {
     guessYear: string,
     guessYearHistory: string[],
     correctYear: string,
-    guessedCorrectly: boolean;
+    guessedCorrectYear: boolean;
 }
 
 export const initialFilters: FilterState = {
     guessYear: "",
     guessYearHistory: [] as string[],
     correctYear: "",
-    guessedCorrectly: false
+    guessedCorrectYear: false
 }
 
 export const enum ReducerActionType {
@@ -33,7 +33,7 @@ export const filterReducer = (state: FilterState, action: ReducerAction): Filter
                 updatedBool = true;
             }
             console.log(updatedBool);
-            return { ...state, guessYear: inputGuess, guessYearHistory: newHistory, guessedCorrectly: updatedBool };
+            return { ...state, guessYear: inputGuess, guessYearHistory: newHistory, guessedCorrectYear: updatedBool };
         }
 
         case ReducerActionType.setupYearEvent: {
