@@ -1,20 +1,34 @@
 export type FilterState = {
-    guessYear: string,
     guessYearHistory: string[],
     correctYear: string,
-    guessedCorrectYear: boolean;
+    guessedCorrectYear: boolean,
+    guessMonthHistory: string[],
+    correctMonth: string,
+    guessedCorrectMonth: boolean,
+    guessDayHistory: string[],
+    correctDay: string,
+    guessedCorrectDay: boolean;
 }
 
 export const initialFilters: FilterState = {
-    guessYear: "",
     guessYearHistory: [] as string[],
     correctYear: "",
-    guessedCorrectYear: false
+    guessedCorrectYear: false,
+    guessMonthHistory: [] as string[],
+    correctMonth: "",
+    guessedCorrectMonth: false,
+    guessDayHistory: [] as string[],
+    correctDay: "",
+    guessedCorrectDay: false
 }
 
 export const enum ReducerActionType {
     guessYearEvent,
-    setupYearEvent
+    setupYearEvent,
+    guessMonthEvent,
+    setupMonthEvent,
+    guessDayEvent,
+    setupDayEvent
 }
 
 export type ReducerAction = 
@@ -33,7 +47,7 @@ export const filterReducer = (state: FilterState, action: ReducerAction): Filter
                 updatedBool = true;
             }
             console.log(updatedBool);
-            return { ...state, guessYear: inputGuess, guessYearHistory: newHistory, guessedCorrectYear: updatedBool };
+            return { ...state, guessYearHistory: newHistory, guessedCorrectYear: updatedBool };
         }
 
         case ReducerActionType.setupYearEvent: {
