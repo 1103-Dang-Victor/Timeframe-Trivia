@@ -42,17 +42,29 @@ export const filterReducer = (state: FilterState, action: ReducerAction): Filter
             const newHistory = [...state.guessYearHistory, inputGuess];
             let updatedBool = false;
 
-            console.log("guessYearHistory (new):", newHistory);
+            //console.log("guessYearHistory (new):", newHistory);
             if (inputGuess === state.correctYear) {
                 updatedBool = true;
             }
-            console.log(updatedBool);
+            //console.log(updatedBool);
+
+            const newState = {
+                ...state, guessYearHistory: newHistory, guessedCorrectYear: updatedBool
+            };
+            localStorage.setItem("GlobalGameState", JSON.stringify(newState));
+
             return { ...state, guessYearHistory: newHistory, guessedCorrectYear: updatedBool };
         }
 
         case ReducerActionType.setupYearEvent: {
             const { inputYear } = action.payload;
             console.log("Reducer received correctYear:", inputYear);
+
+            const newState = {
+                ...state, correctYear: inputYear
+            };
+            localStorage.setItem("GlobalGameState", JSON.stringify(newState));
+            
             return { ...state, correctYear: inputYear };
         }
 

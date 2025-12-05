@@ -78,7 +78,7 @@ const historyInput = () => {
             {filterContextState.guessedCorrectYear ? 
                 <a href="/stageTwo/" className={`text-center mt-4`}>
                 <button className={`btn btn-ghost btn-outline btn-lg
-                    border-2 text-xl font-bold mx-8 py-8 md:text-4xl md:w-2xl lg:text-xl`}>FINISH</button>
+                    border-2 text-xl font-bold mx-8 py-8 md:text-4xl md:w-2xl lg:text-xl`}>Continue</button>
             </a> : <p></p>}
         </div>
 

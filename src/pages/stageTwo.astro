@@ -1,12 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-
+import StageTwoWrapper from "../components/bookWrapper";
 ---
 
 <BaseLayout>
 <div class={`p-4 font-FunnelSans`}>
         <p class={`text-2xl text-center mb-2`}><b>Round 2</b> of <b>3</b></p>
-        <p class={`text-2xl text-center`}> What year did this event occur?</p>
-        
+        <p class={`text-2xl text-center`}> What month was it when this book released?</p>
+        <StageTwoWrapper client:load></StageTwoWrapper>
     </div>
 </BaseLayout>
