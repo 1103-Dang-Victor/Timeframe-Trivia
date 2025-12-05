@@ -5,6 +5,12 @@ import { validateGeneratedDate, validEvent } from "../utils/validateGeneration";
 import { useFilterContext } from "./filterContext";
 import { ReducerActionType } from "./filterReducer";
 
+//TODO: ensure fetching happens only once, and just once in a day
+//check with local storage to ensure fetching should occur, otherewise, just fetch from local storage
+//parse local storage into a temp string to use
+//run through string to get the correct year to preserve history? 
+// history also needs to be preserved on the inputs section through local storage as well..
+
 // https://api.wikimedia.org/wiki/Feed_API/Reference/On_this_day
 // https://byabbe.se/on-this-day
 // ex https://byabbe.se/on-this-day/4/6/events.json

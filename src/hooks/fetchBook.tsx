@@ -22,7 +22,14 @@ const fetchBook = () => {
             try {
                 console.log(" In API Fetch for Books: ");
                 console.log(localStorage.getItem("GlobalGameState"));
+
+                //store local storage into a temp string
                 
+                //json parse that string to use 
+                //check that string for the correct year and store that
+                
+                //use that in fetch event to start getting a series of book data from OpenLibrary's Search API
+
                 //const output = await fetchEventWithAxios(``);
                 //setData(output);
                 //setError(null);
