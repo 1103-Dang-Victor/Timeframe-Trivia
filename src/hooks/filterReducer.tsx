@@ -75,8 +75,9 @@ export const filterReducer = (state: FilterState, action: ReducerAction): Filter
         }
 
         case ReducerActionType.guessAuthorEvent: {
+            //determine how many letters off from the actual author name as approximation
+            // use that to show if the guess was correct or not 
 
-            
             return {...state};
         }
 
