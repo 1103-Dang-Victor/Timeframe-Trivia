@@ -2,38 +2,35 @@ export type FilterState = {
     guessYearHistory: string[],
     correctYear: string,
     guessedCorrectYear: boolean,
-    guessMonthHistory: string[],
-    correctMonth: string,
-    guessedCorrectMonth: boolean,
-    guessDayHistory: string[],
-    correctDay: string,
-    guessedCorrectDay: boolean;
+    authorGuessHistory: string[],
+    correctAuthorNames: string[],
+    guessedCorrectAuthor: boolean;
 }
 
 export const initialFilters: FilterState = {
     guessYearHistory: [] as string[],
     correctYear: "",
     guessedCorrectYear: false,
-    guessMonthHistory: [] as string[],
-    correctMonth: "",
-    guessedCorrectMonth: false,
-    guessDayHistory: [] as string[],
-    correctDay: "",
-    guessedCorrectDay: false
+    authorGuessHistory: [] as string[],
+    correctAuthorNames: [] as string[],
+    guessedCorrectAuthor: false
 }
 
 export const enum ReducerActionType {
     guessYearEvent,
     setupYearEvent,
-    guessMonthEvent,
-    setupMonthEvent,
-    guessDayEvent,
-    setupDayEvent
+    guessAuthorEvent,
+    setupAuthorEvent,
+    guessTriviaEvent,
+    setupTriviaEvent
 }
 
 export type ReducerAction = 
     | {type:ReducerActionType.guessYearEvent; payload: {inputGuess: string}}
-    | {type:ReducerActionType.setupYearEvent; payload: {inputYear: string}};
+    | {type:ReducerActionType.setupYearEvent; payload: {inputYear: string}}
+    | {type:ReducerActionType.setupAuthorEvent; payload: {inputAuthor: string}}
+    | {type:ReducerActionType.guessAuthorEvent; payload: {inputGuess: string}};
+
 
 export const filterReducer = (state: FilterState, action: ReducerAction): FilterState => {
     switch (action.type) {
@@ -66,6 +63,21 @@ export const filterReducer = (state: FilterState, action: ReducerAction): Filter
             localStorage.setItem("GlobalGameState", JSON.stringify(newState));
             
             return { ...state, correctYear: inputYear };
+        }
+
+        case ReducerActionType.setupAuthorEvent: {
+            const { inputAuthor } = action.payload;
+            let newAuthors;
+            let authorString = String(inputAuthor).toUpperCase();
+            newAuthors = [authorString];
+
+            return {...state, correctAuthorNames: newAuthors};
+        }
+
+        case ReducerActionType.guessAuthorEvent: {
+
+            
+            return {...state};
         }
 
         default:

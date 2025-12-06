@@ -51,7 +51,7 @@ const historyInput = () => {
         <div className={`text-2xl col-auto gap-1 mt-2 text-center grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:place-items-center`}>
             {filterContextState.guessYearHistory.length > 0
                 ? filterContextState.guessYearHistory.map((guess, i) => (
-                    <div key={i} className={`flex flex-row items-center transition-opacity opacity-100
+                    <div key={i} className={`flex flex-row items-center transition-opacity opacity-100 duration-200 ease-in-out
                         
                     `}>
                         <p className={`text-2xl m-2 p-3 flex-1/2 md:w-60

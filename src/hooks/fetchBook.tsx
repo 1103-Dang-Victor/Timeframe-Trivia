@@ -16,27 +16,29 @@ import { fetchEventWithAxios } from "./fetchEvent";
 // https://covers.openlibrary.org/b/olid/${the OLID Value}-M.jpg
 
 
-const fetchBook = () => {
+const FetchBook = () => {
     const {filterContextState, filterContextDispatch} = useFilterContext();
     const [bookQuery, setBookQuery] = useState(null);
     const [bookImageURL, setBookImageURL] = useState<string | null>(null);
     const [bookTitle, setBookTitle] = useState<string | null>(null);
     const [bookAuthor, setBookAuthor] = useState<string | null>(null);
+    const [bookReleaseYear, setBookReleaseYear] = useState<string | null>(null);
 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
+    
+
     useEffect(() => {
         const fetchAPIForBooks = async () => {
             try {
-                console.log(" In API Fetch for Books: ");
-
                 let storedGameState = localStorage.getItem("GlobalGameState");
                 if (storedGameState) {
                     let stringGameState = JSON.parse(storedGameState);
                     
                     if (stringGameState.correctYear.length === 4) {
                         let bookYearQuery = stringGameState.correctYear;
+                        setBookReleaseYear(bookYearQuery);
                         console.log(bookYearQuery);
                         const output = await fetchEventWithAxios(`https://openlibrary.org/search.json?subject=fantasy&first_publish_year=${bookYearQuery}&limit=1`);
                         setBookQuery(output);
@@ -48,7 +50,7 @@ const fetchBook = () => {
 
                         const book = output.docs[0];
                         setBookTitle(book.title);
-                        setBookAuthor(book.author_name);
+                        setBookAuthor(book?.author_name?.[0] || "");
                         if (book.cover_edition_key) {
                             setBookImageURL(`https://covers.openlibrary.org/b/olid/${book.cover_edition_key}-M.jpg`);
                         }
@@ -67,23 +69,27 @@ const fetchBook = () => {
         fetchAPIForBooks();
     }, []);
 
-
+    useEffect(() => {
+        if (typeof bookAuthor === "string" && bookAuthor.length > 0) {
+            filterContextDispatch({
+                type: ReducerActionType.setupAuthorEvent,
+                payload: { inputAuthor: bookAuthor }
+            });
+        }
+    }, [bookAuthor]);
 
     if (loading) return <div className="text-center text-2xl p-2 m-2"> Fetching book data...</div>;
     if (error) return <div>Error: {error}</div>;
 
     return (
-        <>
-            <pre>
-                {/*JSON.stringify(bookQuery, null, 4)*/}
-            </pre>
-
+        <div className={``}>
             
-
-            <p>Book Cover Image should appear here.</p>
-            <p>This book released on !Hidden Month! day, year.</p>
-        </>
+            <p className={`text-2xl font-bold text-center`}>{bookTitle} </p>
+            <p className={`text-2xl text-center`}>Released in: <b>{bookReleaseYear}</b> </p>
+            {bookImageURL && (<img src={bookImageURL} alt={bookTitle || "Book Cover"} className={`
+                block ml-auto mr-auto`}/>)}
+        </div>
     )
 }
 
-export default fetchBook;
+export default FetchBook;
