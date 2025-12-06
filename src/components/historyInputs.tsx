@@ -17,7 +17,7 @@ const historyInput = () => {
 
     return (
         <>
-        <div className={`font-FunnelSans flex flex-row border-t-2 border-black pt-4 md: place-content-center`}>
+        <div className={`m-4 font-FunnelSans flex flex-row border-t-2 border-black pt-4 md: place-content-center`}>
             <Field className={``}>
                 <Label className={`text-2xl font-bold`}>Enter your guess: </Label>
                 <Input type="number" 
