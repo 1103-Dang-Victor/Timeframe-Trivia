@@ -9,8 +9,7 @@ const historyInput = () => {
     const {filterContextState, filterContextDispatch} = useFilterContext();
 
     const validateYear = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let value = e.target.value;
-
+        let value = e.target.value;
         if (value.length > 4) value = value.slice(0,4);
         setYear(value);
     }
@@ -45,13 +44,14 @@ const historyInput = () => {
                 data-hover:text-offWhite mt-4 md:mt-0 md:m-4 md:p-2 md:px-4 h-13 self-end
                 ${filterContextState.guessedCorrectYear && `bg-gray-700 text-gray-400 opacity-50
                 transition-colors duration-500`}`}>
-                    Submit</Button>
+                Submit
+            </Button>
         </div>
 
         <div className={`text-2xl col-auto gap-1 mt-2 text-center grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:place-items-center`}>
             {filterContextState.guessYearHistory.length > 0
                 ? filterContextState.guessYearHistory.map((guess, i) => (
-                    <div key={i} className={`flex flex-row items-center transition-opacity opacity-100 duration-200 ease-in-out
+                    <div key={i} className={`flex flex-row items-center 
                         
                     `}>
                         <p className={`text-2xl m-2 p-3 flex-1/2 md:w-60

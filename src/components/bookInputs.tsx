@@ -9,9 +9,8 @@ const bookInput = () => {
     const {filterContextState, filterContextDispatch} = useFilterContext();
 
     const validateAuthorGuess = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let value = e.target.value;
-
-        if (value.length > 35) value = value.slice(0,4);
+        let value = e.target.value;
+        if (value.length > 35) value = value.slice(0,35);
         setAuthorGuess(value);
     }
 
@@ -32,24 +31,23 @@ const bookInput = () => {
 
                     </Input>
                 </Field>
-
-                
             </div>
 
-            <div>
+            <div className={`m-4 p-2 font-FunnelSans flex place-content-center`}>
                 <Button 
-                disabled={filterContextState.guessedCorrectYear} 
+                disabled={filterContextState.guessedCorrectAuthor} 
                 onClick={() => {
                     filterContextDispatch({
-                        type: ReducerActionType.guessYearEvent,
+                        type: ReducerActionType.guessAuthorEvent,
                         payload: {inputGuess: authorGuess}
                     })
                 }} 
                 className={`rounded border-2 border-black text-2xl data-hover:bg-black
-                data-hover:text-offWhite p-2 m-4 
-                ${filterContextState.guessedCorrectYear && `bg-gray-700 text-gray-400 opacity-50
+                data-hover:text-offWhite p-4
+                ${filterContextState.guessedCorrectAuthor && `bg-gray-700 text-gray-400 opacity-50
                 transition-colors duration-500`}`}>
-                    Submit</Button>
+                    Submit
+                </Button>
             </div>
             
         </>
