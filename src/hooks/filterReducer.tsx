@@ -32,7 +32,7 @@ export type ReducerAction =
     | {type:ReducerActionType.guessAuthorEvent; payload: {inputGuess: string}};
 
 
-const levenshteinDistance = (str1 = '', str2 = '') => {
+export const levenshteinDistance = (str1 = '', str2 = '') => {
    const track = Array(str2.length + 1).fill(null).map(() =>
    Array(str1.length + 1).fill(null));
    for (let i = 0; i <= str1.length; i += 1) {
@@ -107,7 +107,7 @@ export const filterReducer = (state: FilterState, action: ReducerAction): Filter
             if (levenshteinDistance(guessString, storedAuthor) < 5) {
                 console.log("Close Guess Made!");
                 updatedBool = true;
-            } else if (levenshteinDistance(guessString, storedAuthor) > 5) {
+            } else if (levenshteinDistance(guessString, storedAuthor) >= 5) {
                 console.log("Short Guess Made Invalid!");
                 updatedBool = false;
             }

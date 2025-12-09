@@ -2,7 +2,7 @@ import { Field, Input, Label } from '@headlessui/react'
 import { useState } from 'react';
 import { Button } from "@headlessui/react";
 import { useFilterContext } from '../hooks/filterContext';
-import { ReducerActionType } from '../hooks/filterReducer';
+import { levenshteinDistance, ReducerActionType } from '../hooks/filterReducer';
 
 const bookInput = () => {
     const [authorGuess, setAuthorGuess] = useState("");
@@ -50,6 +50,30 @@ const bookInput = () => {
                 </Button>
             </div>
             
+            <div className={`text-2xl col-auto gap-1 mt-2 text-center grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:place-items-center`}>
+            {filterContextState.authorGuessHistory.length > 0
+                ? filterContextState.authorGuessHistory.map((guess, i) => (
+                    <div key={i} className={`flex flex-row items-center 
+                        
+                    `}>
+                        <p className={`text-2xl m-2 p-3 flex-1/2 md:w-60
+                            border-2 border-black rounded-md
+                            ${filterContextState.guessedCorrectAuthor && 
+                            (levenshteinDistance(filterContextState.authorGuessHistory.at(i), filterContextState.correctAuthorNames.at(0)) < 5) 
+                            ? "bg-green-300"
+                            : "bg-red-300"
+                            } 
+                            `}>{guess}</p>
+                    </div>)): <p></p>}
+            </div>
+
+            <div className={`flex justify-center items-center`}>
+            {filterContextState.guessedCorrectAuthor ? 
+                <a href="/statsPage/" className={`text-center mt-4`}>
+                <button className={`btn btn-ghost btn-outline btn-lg
+                    border-2 text-xl font-bold mx-8 py-8 md:text-4xl md:w-2xl lg:text-xl`}>See Results</button>
+            </a> : <p></p>}
+            </div>
         </>
     )
 }

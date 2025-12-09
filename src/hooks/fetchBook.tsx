@@ -86,7 +86,7 @@ const FetchBook = () => {
             
             <p className={`text-2xl font-bold text-center`}>{bookTitle} </p>
             <p className={`text-2xl text-center`}>Released in: <b>{bookReleaseYear}</b> </p>
-            {bookImageURL && (<img src={bookImageURL} alt={bookTitle || "Book Cover"} className={`
+            {bookImageURL && filterContextState.guessedCorrectAuthor && (<img src={bookImageURL} alt={bookTitle || "Book Cover"} className={`
                 block ml-auto mr-auto`}/>)}
         </div>
     )
