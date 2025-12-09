@@ -1,20 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
-import { generateDate, getValidDayParam, getValidMonthParam } from "../utils/generateDate";
-import { validateGeneratedDate, validEvent } from "../utils/validateGeneration";
+import { useEffect, useState } from "react";
 import { useFilterContext } from "./filterContext";
 import { ReducerActionType } from "./filterReducer";
 import { fetchEventWithAxios } from "./fetchEvent";
-
-// https://openlibrary.org/search.json?subject=fantasy&first_publish_year=2012&limit=1
-
-// https://openlibrary.org/search/howto
-// https://openlibrary.org/dev/docs/api/covers
-
-// cover_edition_key is OLID type 
-// value is the OLID value
-// size is M
-// https://covers.openlibrary.org/b/olid/${the OLID Value}-M.jpg
-
 
 const FetchBook = () => {
     const {filterContextState, filterContextDispatch} = useFilterContext();

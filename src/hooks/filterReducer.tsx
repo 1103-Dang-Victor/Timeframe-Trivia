@@ -20,9 +20,7 @@ export const enum ReducerActionType {
     guessYearEvent,
     setupYearEvent,
     guessAuthorEvent,
-    setupAuthorEvent,
-    guessTriviaEvent,
-    setupTriviaEvent
+    setupAuthorEvent
 }
 
 export type ReducerAction = 
