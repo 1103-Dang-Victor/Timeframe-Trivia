@@ -70,7 +70,8 @@ const bookInput = () => {
             <div className={`flex justify-center items-center`}>
             {filterContextState.guessedCorrectAuthor ? 
                 <a href="/statsPage/" className={`text-center mt-4`}>
-                <button className={`btn btn-ghost btn-outline btn-lg
+                <button onClick={() => filterContextDispatch({ type: ReducerActionType.passUpFilters })}
+                className={`btn btn-ghost btn-outline btn-lg
                     border-2 text-xl font-bold mx-8 py-8 md:text-4xl md:w-2xl lg:text-xl`}>See Results</button>
             </a> : <p></p>}
             </div>

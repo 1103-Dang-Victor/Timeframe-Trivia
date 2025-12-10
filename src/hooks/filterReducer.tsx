@@ -20,14 +20,18 @@ export const enum ReducerActionType {
     guessYearEvent,
     setupYearEvent,
     guessAuthorEvent,
-    setupAuthorEvent
+    setupAuthorEvent,
+    passUpFilters,
+    resetGame
 }
 
 export type ReducerAction = 
     | {type:ReducerActionType.guessYearEvent; payload: {inputGuess: string}}
     | {type:ReducerActionType.setupYearEvent; payload: {inputYear: string}}
     | {type:ReducerActionType.setupAuthorEvent; payload: {inputAuthor: string}}
-    | {type:ReducerActionType.guessAuthorEvent; payload: {inputGuess: string}};
+    | {type:ReducerActionType.guessAuthorEvent; payload: {inputGuess: string}}
+    | {type:ReducerActionType.passUpFilters}
+    | {type:ReducerActionType.resetGame};
 
 
 export const levenshteinDistance = (str1 = '', str2 = '') => {
@@ -54,21 +58,28 @@ export const levenshteinDistance = (str1 = '', str2 = '') => {
 
 export const filterReducer = (state: FilterState, action: ReducerAction): FilterState => {
     switch (action.type) {
+        case ReducerActionType.resetGame: {
+            localStorage.removeItem("GlobalGameState");
+            return initialFilters;
+        }
+
+        case ReducerActionType.passUpFilters: {
+            localStorage.setItem("GlobalGameState", JSON.stringify(state));
+            return {...state};
+        }
+
         case ReducerActionType.guessYearEvent: {
             const { inputGuess } = action.payload;
-            const newHistory = [...state.guessYearHistory, inputGuess];
-            let updatedBool = false;
-
-            //console.log("guessYearHistory (new):", newHistory);
-            if (inputGuess === state.correctYear) {
-                updatedBool = true;
-            }
-            //console.log(updatedBool);
+            const guessString = String(inputGuess);
+            const newHistory = [...state.guessYearHistory, guessString];
+            console.log("New history:");
+            console.log(newHistory);
+            let updatedBool = guessString === state.correctYear
 
             const newState = {...state, guessYearHistory: newHistory, guessedCorrectYear: updatedBool};
             localStorage.setItem("GlobalGameState", JSON.stringify(newState));
 
-            return { ...state, guessYearHistory: newHistory, guessedCorrectYear: updatedBool };
+            return newState;
         }
 
         case ReducerActionType.setupYearEvent: {
@@ -78,7 +89,7 @@ export const filterReducer = (state: FilterState, action: ReducerAction): Filter
             const newState = {...state, correctYear: inputYear};
             localStorage.setItem("GlobalGameState", JSON.stringify(newState));
             
-            return { ...state, correctYear: inputYear };
+            return newState;
         }
 
         case ReducerActionType.setupAuthorEvent: {
@@ -92,7 +103,7 @@ export const filterReducer = (state: FilterState, action: ReducerAction): Filter
             const newState = {...state, correctAuthorNames: newAuthors};
             localStorage.setItem("GlobalGameState", JSON.stringify(newState));
 
-            return {...state, correctAuthorNames: newAuthors};
+            return newState;
         }
 
         case ReducerActionType.guessAuthorEvent: {
@@ -103,10 +114,10 @@ export const filterReducer = (state: FilterState, action: ReducerAction): Filter
             console.log(levenshteinDistance(guessString, storedAuthor));
 
             if (levenshteinDistance(guessString, storedAuthor) < 5) {
-                console.log("Close Guess Made!");
+                //console.log("Close Guess Made!");
                 updatedBool = true;
             } else if (levenshteinDistance(guessString, storedAuthor) >= 5) {
-                console.log("Short Guess Made Invalid!");
+                //console.log("Short Guess Made Invalid!");
                 updatedBool = false;
             }
 
@@ -114,7 +125,7 @@ export const filterReducer = (state: FilterState, action: ReducerAction): Filter
             const newState = {...state, authorGuessHistory: newHistory, guessedCorrectAuthor: updatedBool};
             localStorage.setItem("GlobalGameState", JSON.stringify(newState));
             
-            return {...state, authorGuessHistory: newHistory, guessedCorrectAuthor: updatedBool};
+            return newState;
         }
 
         default:

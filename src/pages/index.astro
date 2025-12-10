@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PlayButton from "../components/playButton.tsx"
+import HomeWrapper from "../components/homeWrapper";
 ---
 
 <BaseLayout>
@@ -10,7 +11,7 @@ import PlayButton from "../components/playButton.tsx"
 		</p>
 		<p class=`my-2 pb-4 border-b-2 border-black text-center md:text-4xl md:mb-4 lg:text-2xl`><b>Click play</b> when you're ready!</p>
 
-		<PlayButton client:load />
+		<HomeWrapper client:load></HomeWrapper>
 		
 	</div>
 </BaseLayout>

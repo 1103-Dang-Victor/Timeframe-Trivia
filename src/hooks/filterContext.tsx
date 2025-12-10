@@ -6,10 +6,10 @@ export type FilterContextType = {
     filterContextDispatch: React.Dispatch<ReducerAction>;
 }
 
-export const filterContext = createContext<FilterContextType| undefined>(undefined);
+export const FilterContext = createContext<FilterContextType | undefined>(undefined);
 
 export function useFilterContext() {
-    const filterConfiguration = useContext(filterContext);
+    const filterConfiguration = useContext(FilterContext);
 
     if (filterConfiguration === undefined) {
         throw new Error("filterConfig was undefined!");
@@ -18,10 +18,20 @@ export function useFilterContext() {
 }
 
 export const FilterProvider = ({children}: {children:ReactNode}) => {
-    const [filterContextState, filterContextDispatch] = useReducer(filterReducer, initialFilters);
+    const init = () => {
+        try {
+            const stored = localStorage.getItem("GlobalGameState");
+            if (stored) return JSON.parse(stored) as FilterState;
+        } catch {}
+        return initialFilters;
+    };
+
+    const [filterContextState, filterContextDispatch] =
+        useReducer(filterReducer, initialFilters, init);
+
     return (
-        <filterContext.Provider value={{filterContextState, filterContextDispatch}}>
+        <FilterContext.Provider value={{ filterContextState, filterContextDispatch }}>
             {children}
-        </filterContext.Provider>
-    )
-}
+        </FilterContext.Provider>
+    );
+};

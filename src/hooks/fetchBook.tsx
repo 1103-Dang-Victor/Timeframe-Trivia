@@ -27,7 +27,7 @@ const FetchBook = () => {
                         let bookYearQuery = stringGameState.correctYear;
                         setBookReleaseYear(bookYearQuery);
                         console.log(bookYearQuery);
-                        const output = await fetchEventWithAxios(`https://openlibrary.org/search.json?subject=fantasy&first_publish_year=${bookYearQuery}&limit=1`);
+                        const output = await fetchEventWithAxios(`https://openlibrary.org/search.json?subject=fiction&first_publish_year=${bookYearQuery}&limit=1`);
                         setBookQuery(output);
                         setError(null);
 
