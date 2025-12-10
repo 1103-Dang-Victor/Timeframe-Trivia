@@ -2,7 +2,7 @@ import { useFilterContext } from "../hooks/filterContext";
 import { ReducerActionType } from "../hooks/filterReducer"
 
 const PlayButtonComponent = () => {
-    const {filterContextState, filterContextDispatch} = useFilterContext();
+    const {filterContextDispatch} = useFilterContext();
     return (
         <>
             <a href="/stageOne/" className={`self-center mt-4`}>
