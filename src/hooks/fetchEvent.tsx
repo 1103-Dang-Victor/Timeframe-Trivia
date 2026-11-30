@@ -50,8 +50,8 @@ const fetchEvent = () => {
                 let month = getValidMonthParam(params);
                 let day = getValidDayParam(params);
 
-                //const output = await fetchEventWithAxios(`https://byabbe.se/on-this-day/${month}/${day}/events.json`);
-                const output = await fetchEventWithAxios(`https://byabbe.se/on-this-day/4/6/events.json`);
+                const output = await fetchEventWithAxios(`https://byabbe.se/on-this-day/${month}/${day}/events.json`);
+                //const output = await fetchEventWithAxios(`https://byabbe.se/on-this-day/4/6/events.json`);
 
                 setData(output);
                 setError(null);
