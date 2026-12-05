@@ -5,7 +5,8 @@ export default getViteConfig({
   test: {
     environment: 'jsdom',
     coverage: {
-      provider: 'v8' // or 'istanbul'
+      provider: 'v8',
+      reporter: ['text', 'json', 'html'],
     },
   },
 });

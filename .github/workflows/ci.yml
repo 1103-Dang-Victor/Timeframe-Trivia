@@ -9,16 +9,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: checkout-repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: use-node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
           cache: "npm"
 
       - name: install-dependencies
-        run: npm install          
+        run: npm ci
 
       - name: run-tests
-        run: npm run test
+        run: npm run coverage
