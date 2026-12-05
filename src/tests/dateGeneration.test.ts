@@ -1,5 +1,5 @@
-import { expect, it, describe } from "vitest";
-import { generateDate } from "../utils/generateDate";
+import { expect, it, describe, vi, afterEach } from "vitest";
+import { generateDate, getValidDayParam, getValidMonthParam } from "../utils/generateDate";
 import type { EventItem } from "../hooks/fetchEvent";
 import { validateGeneratedDate, validEvent } from "../utils/validateGeneration";
 
@@ -17,10 +17,19 @@ describe("generateNewDate", () => {
 
 });
 
-describe("validateDateEdgeCases", () => {
+describe("validateDateCases", () => {
     it("ensures expected dates fall within the bounds", () => {
         expect(validateGeneratedDate("1925-01-01")).toBe(true);
         expect(validateGeneratedDate("1925-12-31")).toBe(true);
+    });
+});
+
+describe("validateParams", () => {
+    it("ensures month and day params fall within range", () => {
+        vi.stubEnv("TZ", "UTC");
+        expect(getValidMonthParam("2020-10-01")).toBe(9); //month num is 0-11 ie 0 indexed
+        expect(getValidDayParam("2020-10-07")).toBe(7); //day of month
+        vi.unstubAllEnvs();
     });
 });
 

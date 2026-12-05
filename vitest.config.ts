@@ -3,6 +3,9 @@ import { getViteConfig } from 'astro/config';
 
 export default getViteConfig({
   test: {
-    // Vitest configuration options
+    environment: 'jsdom',
+    coverage: {
+      provider: 'v8' // or 'istanbul'
+    },
   },
 });
