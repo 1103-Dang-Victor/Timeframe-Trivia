@@ -19,8 +19,11 @@ export function useFilterContext() {
 
 export const FilterProvider = ({children}: {children:ReactNode}) => {
     const init = () => {
+        if (typeof window === "undefined") { //local storage workaround
+            return initialFilters;
+        }
         try {
-            const stored = localStorage.getItem("GlobalGameState");
+            const stored = window.localStorage.getItem("GlobalGameState");
             if (stored) return JSON.parse(stored) as FilterState;
         } catch {}
         return initialFilters;

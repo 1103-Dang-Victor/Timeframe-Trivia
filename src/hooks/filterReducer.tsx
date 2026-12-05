@@ -59,12 +59,18 @@ export const levenshteinDistance = (str1 = '', str2 = '') => {
 export const filterReducer = (state: FilterState, action: ReducerAction): FilterState => {
     switch (action.type) {
         case ReducerActionType.resetGame: {
-            localStorage.removeItem("GlobalGameState");
+            if (typeof window !== "undefined") {
+                window.localStorage.removeItem("GlobalGameState");
+            }
+            //localStorage.removeItem("GlobalGameState"); workaround the local storage warning!
             return initialFilters;
         }
 
         case ReducerActionType.passUpFilters: {
-            localStorage.setItem("GlobalGameState", JSON.stringify(state));
+            if (typeof window !== "undefined") { //local storage workaround
+                window.localStorage.setItem("GlobalGameState", JSON.stringify(state));
+            }
+            //localStorage.setItem("GlobalGameState", JSON.stringify(state));
             return {...state};
         }
 
