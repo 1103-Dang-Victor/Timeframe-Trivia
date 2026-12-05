@@ -7,6 +7,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://1103-dang-victor.github.io',
+  base: '/Timeframe-Trivia',
   integrations: [react()],
 
   vite: {
