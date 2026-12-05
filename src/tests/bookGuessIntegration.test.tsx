@@ -4,13 +4,13 @@ import userEvent from "@testing-library/user-event";
 import { FilterProvider } from "../hooks/filterContext";
 import BookInputs from "../components/bookInputs";
 
-describe("Book Inputs Integration Test", () => {
+describe("book inputs integration test", () => {
 
     beforeEach(() => {
         localStorage.clear();
     }); 
 
-    it("allow player to make guesses toward author", async () => {
+    it("allow player guesses toward author of the book", async () => {
 
         const user = userEvent.setup();
         localStorage.setItem(
@@ -31,24 +31,15 @@ describe("Book Inputs Integration Test", () => {
             </FilterProvider>
         );
 
-        const input = screen.getByPlaceholderText(
-            /author's name/i
-        );
-
-        const submitButton = screen.getByRole("button", {
-            name: /submit/i
-        });
+        const input = screen.getByPlaceholderText(/author's name/i);
+        const submitButton = screen.getByRole("button", {name: /submit/i});
 
         await user.type(input, "William Shakespeare");
         await user.click(submitButton);
 
         expect(screen.getByText("William Shakespeare")).toBeDefined();
 
-        expect(
-            JSON.parse(
-                localStorage.getItem("GlobalGameState") || "{}"
-            ).authorGuessHistory
-        ).toEqual(["William Shakespeare"]);
+        expect(JSON.parse(localStorage.getItem("GlobalGameState") || "{}").authorGuessHistory).toEqual(["William Shakespeare"]);
 
         await user.clear(input);
         await user.type(input, "Mario Puzo");
@@ -56,9 +47,7 @@ describe("Book Inputs Integration Test", () => {
 
         expect(screen.getByText("Mario Puzo")).toBeDefined();
 
-        const storedState = JSON.parse(
-            localStorage.getItem("GlobalGameState") || "{}"
-        );
+        const storedState = JSON.parse(localStorage.getItem("GlobalGameState") || "{}");
 
         expect(storedState.guessedCorrectAuthor).toBe(true);
         expect(storedState.authorGuessHistory).toEqual([
@@ -66,11 +55,7 @@ describe("Book Inputs Integration Test", () => {
             "Mario Puzo",
         ]);
 
-        expect(
-            screen.getByRole("button", {
-                name: /see results/i
-            })
-        ).toBeDefined();
+        expect(screen.getByRole("button", {name: /see results/i})).toBeDefined();
 
     });
 });

@@ -37,14 +37,13 @@ describe("history inputs sequence INTEGRATION TEST", () => {
         await user.click(submitButton);
 
         expect(screen.getByText("1970")).toBeDefined();
-
         expect(JSON.parse(localStorage.getItem("GlobalGameState") || "{}").guessYearHistory).toEqual(["1970"]);
 
         await user.clear(input);
         await user.type(input, "1969");
         await user.click(submitButton);
-
         expect(screen.getByText("1969")).toBeDefined();
+
         const storedState = JSON.parse(localStorage.getItem("GlobalGameState") || "{}");
         expect(storedState.guessedCorrectYear).toBe(true);
         expect(storedState.guessYearHistory).toEqual(["1970","1969",]);

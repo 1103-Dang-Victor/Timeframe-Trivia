@@ -1,10 +1,9 @@
 import { describe, it, expect, beforeEach, vi, afterEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { FilterProvider } from "../hooks/filterContext";
-import axios from "axios";
-import { fetchEventWithAxios } from "../hooks/fetchEvent";
 
+import { fetchEventWithAxios } from "../hooks/fetchEvent";
+import { FilterProvider } from "../hooks/filterContext";
 import { generateDate, getValidDayParam, getValidMonthParam } from "../utils/generateDate";
 import { validateGeneratedDate, validEvent } from "../utils/validateGeneration";
 
@@ -15,10 +14,12 @@ import ScoreCard from "../components/scoreCard";
 import HistoryInput from "../components/historyInputs";
 import BookInput from "../components/bookInputs";
 
-//mock like everything i guess
+import axios from "axios";
+
+//mock everything to ensure deteriministic behavior
+//kinda dumb but whatever
 vi.mock("../hooks/fetchEvent", async (importOriginal) => {
     const actual = await importOriginal<typeof import("../hooks/fetchEvent")>();
-
     return {
         ...actual,
         fetchEventWithAxios: vi.fn(),
@@ -41,6 +42,7 @@ vi.mock("../utils/validateGeneration", () => ({
     validateGeneratedDate: vi.fn(),
     validEvent: vi.fn(),
 }));
+
 
 describe("Guess Sync between pages", () => {
     beforeEach(() => {
@@ -71,7 +73,7 @@ describe("Guess Sync between pages", () => {
     });
 
 
-    it("completes both rounds and displays the correct final score", async () => {
+    it("run through entire guess sequence via correct guesses", async () => {
         const user = userEvent.setup();
 
         vi.mocked(axios.get).mockResolvedValue({
@@ -104,24 +106,17 @@ describe("Guess Sync between pages", () => {
         await user.click(screen.getByRole("button", { name: /submit/i }));
 
         await waitFor(() => {
-            const state = JSON.parse(
-                localStorage.getItem("GlobalGameState") || "{}"
-            );
-
+            const state = JSON.parse(localStorage.getItem("GlobalGameState") || "{}");
             expect(state.correctYear).toBe("1969");
             expect(state.guessedCorrectYear).toBe(true);
             expect(state.guessYearHistory).toEqual(["1969"]);
         });
 
-        //continue to next
-        await user.click(
-            screen.getByRole("button", { name: /continue/i })
-        );
+        //continue clicking next page 
+        await user.click(screen.getByRole("button", { name: /continue/i }));
 
         // persistence check
-        expect(
-            JSON.parse(localStorage.getItem("GlobalGameState") || "{}").correctYear
-        ).toBe("1969");
+        expect(JSON.parse(localStorage.getItem("GlobalGameState") || "{}").correctYear).toBe("1969");
         roundOne.unmount();
 
         //start guess for book author now
@@ -138,13 +133,8 @@ describe("Guess Sync between pages", () => {
         expect(fetchEventWithAxios).toHaveBeenCalledWith("https://openlibrary.org/search.json?subject=fiction&first_publish_year=1969&limit=1");
 
         await waitFor(() => {
-            const state = JSON.parse(
-                localStorage.getItem("GlobalGameState") || "{}"
-            );
-
-            expect(state.correctAuthorNames).toEqual([
-                "MARIO PUZO"
-            ]);
+            const state = JSON.parse(localStorage.getItem("GlobalGameState") || "{}");
+            expect(state.correctAuthorNames).toEqual(["MARIO PUZO"]);
         });
 
         const authorInput = screen.getByPlaceholderText(/author's name/i);
@@ -153,20 +143,17 @@ describe("Guess Sync between pages", () => {
         await user.click(screen.getByRole("button", { name: /submit/i }));
 
         await waitFor(() => {
-            const state = JSON.parse(
-                localStorage.getItem("GlobalGameState") || "{}"
-            );
+            const state = JSON.parse(localStorage.getItem("GlobalGameState") || "{}");
 
             expect(state.guessedCorrectAuthor).toBe(true);
-            expect(state.authorGuessHistory).toEqual([
-                "Mario Puzo"
-            ]);
+            expect(state.authorGuessHistory).toEqual(["Mario Puzo"]);
         });
 
+        //clicking to go the results page basically and check against data in local storage 
         expect(screen.getByRole("button", { name: /see results/i })).toBeDefined();
         await user.click(screen.getByRole("button", { name: /see results/i }));
-        const finalState = JSON.parse(localStorage.getItem("GlobalGameState") || "{}");
 
+        const finalState = JSON.parse(localStorage.getItem("GlobalGameState") || "{}");
         expect(finalState.correctYear).toBe("1969");
         expect(finalState.correctAuthorNames).toEqual(["MARIO PUZO"]);
         expect(finalState.guessYearHistory).toEqual(["1969"]);
@@ -174,10 +161,9 @@ describe("Guess Sync between pages", () => {
         expect(finalState.guessedCorrectYear).toBe(true);
         expect(finalState.guessedCorrectAuthor).toBe(true);
 
-        //score card page time
+        //rendering checks
 
         render(<ScoreCard />);
-
         expect(await screen.findByText("Total Guesses Made: 2")).toBeDefined();
         expect(screen.getByText("Total Year Guesses Made: 1")).toBeDefined();
         expect(screen.getByText("Total Author Guesses Made: 1")).toBeDefined();

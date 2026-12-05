@@ -1,8 +1,7 @@
-import ScoreCard from "../components/scoreCard";
-import { initialFilters } from "../hooks/filterReducer";
-
 import { describe, it, expect, beforeEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
+import { initialFilters } from "../hooks/filterReducer";
+import ScoreCard from "../components/scoreCard";
 
 describe("ScoreCard", () => {
 
@@ -21,10 +20,8 @@ describe("ScoreCard", () => {
             guessYearHistory: ["1900", "1901"],
             authorGuessHistory: ["Mario Puzo", "Mario", "Puzo"],
         };
-        localStorage.setItem(
-            "GlobalGameState",
-            JSON.stringify(gameState)
-        );
+        localStorage.setItem("GlobalGameState", JSON.stringify(gameState));
+        
         render(<ScoreCard />);
 
         await waitFor(() => {
@@ -38,4 +35,5 @@ describe("ScoreCard", () => {
 
     });
 
+    //todo later on for handling edge cases for undefined inputs in json itself
 });

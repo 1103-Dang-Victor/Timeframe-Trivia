@@ -6,7 +6,7 @@ describe("filterReducer", () => {
         localStorage.clear();
     });
 
-    it("returns initial state when resetGame is called", () => {
+    it("return initial state on resetGame call", () => {
         localStorage.setItem("GlobalGameState", "some data");
         const result = filterReducer(initialFilters, {
             type: ReducerActionType.resetGame,
@@ -16,7 +16,7 @@ describe("filterReducer", () => {
         expect(localStorage.getItem("GlobalGameState")).toBeNull();
     });
 
-    it("sets the correct year when setupYearEvent is called", () => {
+    it("set correct year on setupYearEvent call", () => {
         const result = filterReducer(initialFilters, {
             type: ReducerActionType.setupYearEvent,
             payload: { inputYear: "1969" },
@@ -26,7 +26,7 @@ describe("filterReducer", () => {
         expect(JSON.parse(localStorage.getItem("GlobalGameState") || "{}").correctYear).toBe("1969");
     });
 
-    it("adds a year guess to guessYearHistory", () => {
+    it("add to history on guessYearEvent call", () => {
         const result = filterReducer(initialFilters, {
             type: ReducerActionType.guessYearEvent,
             payload: { inputGuess: "1969" },
@@ -77,7 +77,7 @@ describe("filterReducer", () => {
         expect(JSON.parse(localStorage.getItem("GlobalGameState") || "{}").correctAuthorNames).toEqual(["MARIO PUZO"]);
     });
 
-    it("adds an author guess to authorGuessHistory", () => {
+    it("adds an author guess to authorGuessHistory upon event", () => {
         const state = {
             ...initialFilters,
             correctAuthorNames: ["MARIO PUZO"],
@@ -89,7 +89,7 @@ describe("filterReducer", () => {
         expect(result.authorGuessHistory).toEqual(["Mario Puzo"]);
     });
 
-    it("sets guessedCorrectAuthor to true for a sufficiently close guess", () => {
+    it("handle guessed correct author when guess is close enough", () => {
         const state = {
             ...initialFilters,
             correctAuthorNames: ["MARIO PUZO"],
@@ -102,7 +102,7 @@ describe("filterReducer", () => {
         expect(result.guessedCorrectAuthor).toBe(true);
     });
 
-    it("sets guessedCorrectAuthor to false for a guess that is too different", () => {
+    it("ensure incorrect author guesses are handled", () => {
         const state = {
             ...initialFilters,
             correctAuthorNames: ["MARIO PUZO"],
@@ -115,7 +115,7 @@ describe("filterReducer", () => {
         expect(result.guessedCorrectAuthor).toBe(false);
     });
 
-    it("stores the state in localStorage when passUpFilters is called", () => {
+    it("store state in localStorage when passUpFilters called", () => {
         const state = {
             ...initialFilters,
             correctYear: "1969",

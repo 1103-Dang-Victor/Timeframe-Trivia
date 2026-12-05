@@ -45,6 +45,7 @@ describe("FetchBook INTEGRATION TEST", () => {
             expect(screen.getByText("The Godfather")).toBeDefined();
         });
         expect(screen.getByText("1969")).toBeDefined();
+        
         expect(fetchEventWithAxios).toHaveBeenCalledTimes(1);
         expect(fetchEventWithAxios).toHaveBeenCalledWith("https://openlibrary.org/search.json?subject=fiction&first_publish_year=1969&limit=1");
         expect(fetchEventWithAxios).toHaveBeenCalled();
@@ -84,9 +85,7 @@ describe("FetchBook INTEGRATION TEST", () => {
             </FilterProvider>
         );
 
-        await waitFor(() => {
-            expect(screen.getByText("The Godfather")).toBeDefined();
-        });
+        await waitFor(() => {expect(screen.getByText("The Godfather")).toBeDefined();});
         expect(screen.queryByRole("img")).toBeNull();
     });
 
