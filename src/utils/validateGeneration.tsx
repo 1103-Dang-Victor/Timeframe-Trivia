@@ -4,10 +4,10 @@ import type { EventItem } from "../hooks/fetchEvent";
 export const validateGeneratedDate = (inputDate: string):boolean => {
 
     const date = new Date(inputDate);
-    const dateDay = date.getDay();
+    const dateDay = date.getDate();
     const dateMonth = date.getMonth();
 
-    if ((dateMonth >= 1 && dateMonth <= 12) && (dateDay >= 1 && dateDay <= 31)) {
+    if ((dateMonth >= 0 && dateMonth <= 11) && (dateDay >= 1 && dateDay <= 31)) {
         return true;
     }
 
