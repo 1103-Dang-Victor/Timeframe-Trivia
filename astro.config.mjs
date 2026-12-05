@@ -9,6 +9,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://1103-dang-victor.github.io',
   base: '/Timeframe-Trivia',
+  trailingSlash: 'always',
   integrations: [react()],
 
   vite: {
