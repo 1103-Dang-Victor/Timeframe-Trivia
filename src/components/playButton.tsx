@@ -7,7 +7,7 @@ const PlayButtonComponent = () => {
         <>
             <a href="/stageOne/" className={`self-center mt-4`}>
                 <button onClick={() => filterContextDispatch({ type: ReducerActionType.resetGame })}  
-                className={`btn btn-ghost btn-outline btn-lg
+                className={`btn btn-outline btn-lg btn-neutral
                     border-2 text-xl font-bold mx-8 py-8 md:text-4xl md:w-2xl lg:text-xl`}>PLAY</button>
             </a>
         </>
