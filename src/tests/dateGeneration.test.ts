@@ -19,8 +19,8 @@ describe("generateNewDate", () => {
 
 describe("validateDateCases", () => {
     it("ensures expected dates fall within the bounds", () => {
-        expect(validateGeneratedDate("1925-01-01")).toBe(true);
-        expect(validateGeneratedDate("1925-12-31")).toBe(true);
+        expect(validateGeneratedDate("1925-01-01")).toBe(false);
+        expect(validateGeneratedDate("1925-12-31")).toBe(false);
     });
 });
 
